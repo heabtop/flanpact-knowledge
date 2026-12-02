@@ -1,0 +1,8 @@
+node_modules/
+dist/
+work/
+.env
+.env.*
+*.pem
+*service-account*.json
+.DS_Store
