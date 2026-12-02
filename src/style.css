@@ -109,7 +109,7 @@ h3 {font-size:19px;line-height:1.4;letter-spacing:-.02em}
 .folder-art {width:96%;max-width:180px;height:auto;overflow:visible}
 .folder-art .sheets {transition:transform .22s ease-out}
 .folder-card:hover .sheets,.folder-card:focus-visible .sheets {transform:translateY(-4px)}
-.folder-card .folder-name {font-weight:500;font-size:15px;line-height:1.3;letter-spacing:-.02em;margin-top:8px}
+.folder-card .folder-name {font-weight:500;font-size:15px;line-height:1.3;letter-spacing:-.02em;margin-top:8px;text-align:center}
 .folder-total {font-size:12px;color:var(--dim);margin-top:3px}
 .file-list,.tablewrap {overflow:hidden;border:1px solid var(--border);border-radius:11px;background:var(--row)}
 .files {width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
