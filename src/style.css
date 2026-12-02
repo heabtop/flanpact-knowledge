@@ -315,3 +315,5 @@ h3 {font-size:19px;line-height:1.4;letter-spacing:-.02em}
 }
 
 .content.no-right .right {display:none}
+
+.top-actions [data-action="settings"] svg {stroke-width:1.65}
