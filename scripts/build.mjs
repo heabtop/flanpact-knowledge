@@ -1,4 +1,4 @@
-import { readFile, mkdir, writeFile, rename } from "node:fs/promises";
+import { cp, readFile, mkdir, writeFile, rename } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { compileSnapshot } from "./render.mjs";
@@ -27,12 +27,23 @@ try {
     .replace(/</g, "\\u003c")
     .replace(/\u2028/g, "\\u2028")
     .replace(/\u2029/g, "\\u2029");
+  const config = { client:process.env.YANDEX_CLIENT_ID||"693203a4fbee4f96a3b7950da1769862", crm:process.env.CRM_URL||"", plan:process.env.PLAN_URL||"" };
+  const assets=resolve(project,"assets");
+  const runtime = [
+   await readFile(resolve(project,"node_modules/marked/lib/marked.umd.js"),"utf8"),
+   ";(async()=>{const config="+JSON.stringify(config).replaceAll("<","\\u003c")+";",
+   await source("products-config.js"),await source("product-switch.js"),scripts[0],await source("data.js"),"const library=await boot(); if(!library)return;",
+   ...scripts.slice(1), "})();"
+  ].join("\n");
+  const extra=await readFile(resolve(assets,"tokens.css"),"utf8")+await source("data.css")+await source("product-switch.css");
   const html = template
-    .replace("/* FLANPACT_STYLE */", () => style)
+    .replace("/* FLANPACT_STYLE */", () => style+extra)
     .replace("/* FLANPACT_DATA */", () => json)
-    .replace("/* FLANPACT_APP */", () => scripts.join("\n"));
+    .replace("/* FLANPACT_APP */", () => runtime.replace(/<\/script/gi,"<\\/script"));
   const directory = resolve(project, "dist");
   await mkdir(directory, { recursive: true });
+  await cp(assets,resolve(directory,"assets"),{recursive:true});
+  await cp(resolve(project,"node_modules/marked/LICENSE.md"),resolve(directory,"marked-LICENSE.md"));
   await writeFile(resolve(directory, "index.html.tmp"), html);
   await rename(
     resolve(directory, "index.html.tmp"),

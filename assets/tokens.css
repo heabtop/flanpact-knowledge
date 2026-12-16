@@ -1,0 +1,111 @@
+/* FlanPact Interface Standard 1.0: final CRM root tokens, normalized for explicit themes. */
+:root, :root[data-fp-theme="light"] {
+  color-scheme: light;
+  --fp-bg: #fafafa;
+  --fp-side: #f3f3f3;
+  --fp-panel: #fff;
+  --fp-field: #f1f1f1;
+  --fp-row: #fff;
+  --fp-row-hover: #f2f2f2;
+  --fp-hover: #e9e9e9;
+  --fp-selected: #e0e0e0;
+  --fp-border: #d7d7d7;
+  --fp-subtle: #e5e5e5;
+  --fp-branch: #c6c6c6;
+  --fp-text: #202020;
+  --fp-muted: #535353;
+  --fp-dim: #656565;
+  --fp-chip: #e8e8e8;
+  --fp-accent: #252525;
+  --fp-on-accent: #fff;
+  --fp-ring: #585858;
+  --fp-card: #f5f5f5;
+  --fp-card-edge: #e8e8e8;
+  --fp-input-edge: #757575;
+  --fp-danger: #a32525;
+  --fp-shadow: 0 16px 70px #0002;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-in: 16px;
+  --space-group: 24px;
+  --space-section: 40px;
+  --space-major: 48px;
+  --shell-top: 82px;
+  --shell-gap: 20px;
+  --fp-focus-field: #e3e3e3;
+  --fp-warning: #886020;
+  --fp-product: #cc5500;
+  --q-red: #b43e3e;
+  --q-orange: #aa560b;
+  --q-yellow: #846500;
+  --q-green: #287b45;
+  --fp-stage-won: #337a4b;
+}
+:root[data-fp-theme="dark"] {
+  color-scheme: dark;
+  --fp-bg: #080808;
+  --fp-side: #171717;
+  --fp-panel: #191919;
+  --fp-field: #111;
+  --fp-row: #141414;
+  --fp-row-hover: #212121;
+  --fp-hover: #242424;
+  --fp-selected: #303030;
+  --fp-border: #2c2c2c;
+  --fp-subtle: #252525;
+  --fp-branch: #3a3a3a;
+  --fp-text: #eee;
+  --fp-muted: #b0b0b0;
+  --fp-dim: #939393;
+  --fp-chip: #292929;
+  --fp-accent: #f2f2f2;
+  --fp-on-accent: #171717;
+  --fp-ring: #bdbdbd;
+  --fp-card: #101010;
+  --fp-card-edge: #1c1c1c;
+  --fp-input-edge: #858585;
+  --fp-danger: #e58a8a;
+  --fp-shadow: 0 16px 70px #0007;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-in: 16px;
+  --space-group: 24px;
+  --space-section: 40px;
+  --space-major: 48px;
+  --shell-top: 82px;
+  --shell-gap: 20px;
+  --fp-focus-field: #080808;
+  --fp-warning: #dbb878;
+  --fp-product: #cc5500;
+  --q-red: #e58a8a;
+  --q-orange: #e89b55;
+  --q-yellow: #e5ca70;
+  --q-green: #83bd91;
+  --fp-stage-won: #83bd91;
+}
+
+/* Suggested product variants for new products. CRM Flow colors are source-exact; other gradients are proposed. */
+:root {
+  --fp-product: #CC5500;
+  --fp-on-product: #111111;
+  --fp-flow-past: linear-gradient(90deg,#bd754b,#c76b36);
+  --fp-flow-active: linear-gradient(90deg,#bc4f08,#e57930);
+}
+:root[data-fp-theme="dark"] { --fp-flow-past: linear-gradient(90deg,#76351a,#9d491c); }
+:root[data-fp-product="data"] {
+  --fp-product: #00A87E;
+  --fp-on-product: #111111;
+  --fp-flow-past: linear-gradient(90deg,#65A995,#489E85);
+  --fp-flow-active: linear-gradient(90deg,#008967,#00A87E);
+}
+:root[data-fp-theme="dark"][data-fp-product="data"] { --fp-flow-past: linear-gradient(90deg,#20594B,#24755F); }
+:root[data-fp-product="plan"] {
+  --fp-product: #4C92FF;
+  --fp-on-product: #111111;
+  --fp-flow-past: linear-gradient(90deg,#779AD0,#5788CC);
+  --fp-flow-active: linear-gradient(90deg,#376FD0,#4C92FF);
+}
+:root[data-fp-theme="dark"][data-fp-product="plan"] { --fp-flow-past: linear-gradient(90deg,#284A79,#325E98); }
+:root { --fp-font: -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,Arial,sans-serif; --fp-duration-fast:120ms; --fp-duration-progress:180ms; --fp-flow-cycle:3.6s; }

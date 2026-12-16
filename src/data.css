@@ -1,0 +1,159 @@
+html{--header:82px;--field:var(--fp-field)}
+body{font-family:var(--fp-font)}
+.brand,.topbar{background:transparent;border:0}
+.brand{padding:0 14px;gap:6px}
+.brand-link{min-width:0;width:min(180px,100%)}
+.brand img,#panel img{height:auto;max-height:45.9px;max-width:100%;width:174px;filter:none;object-fit:contain;object-position:left}
+html[data-theme=dark] img.logoLight,html[data-theme=light] img.logoDark{display:none!important}
+/* CRM-style sidebar search launcher */
+.search-open{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0;margin:0 13px 15px;padding:0 14px;height:38px;border:0;border-radius:8px;background:var(--field);color:var(--text);text-align:center;font-size:14px;font-weight:550}
+.search-open>svg{justify-self:start}
+.search-open>.search-label{grid-column:2;justify-self:center;white-space:nowrap}
+.search-open>kbd{justify-self:end;margin:0;padding:0;border:0;background:transparent;color:var(--dim);font-size:12px;font-weight:500;line-height:1}
+.search-open:hover{background:var(--row-hover);color:var(--text)}
+.collection{padding-top:0;padding-bottom:32px}
+.collection section+section{margin-top:40px}
+.section-heading h1,.section-heading h2,.collection-title,.collection-intro h1{font-size:23px;font-weight:500;letter-spacing:-.036em}
+.document{padding-top:16px}
+.document h1{font-size:clamp(23px,2.4vw,32px)}
+.reading-progress span{background:var(--fp-product)}
+.seg{background:var(--side)}
+.sidebar-footer{display:flex;align-items:center;gap:8px;padding:12px 14px max(14px,env(safe-area-inset-bottom))}
+.sidebar-footer .iconbtn{width:36px;height:36px}
+.sidebar-footer svg{width:21px;height:21px}
+.sidebar-footer .footbtn{padding:7px;gap:9px}
+.sidebar-footer .footbtn svg{margin:0}
+.folder-name{overflow-wrap:anywhere}
+.modal-backdrop{align-items:center;padding:20px}
+.modal{max-height:92dvh;border-color:var(--border)}
+#panel{background:var(--panel);color:var(--text);border-radius:13px;border:1px solid var(--border);width:min(420px,calc(100% - 32px));padding:0;box-shadow:var(--shadow);max-height:92dvh}
+#panel.wide{width:min(720px,calc(100% - 24px))}
+#panel::backdrop{background:#0008;backdrop-filter:blur(4px)}
+#panel .pane{padding:18px;display:grid;gap:14px;overflow:auto;min-height:0}
+#panel[open]{display:flex;flex-direction:column}
+#panel .settings-head{flex:none}
+#panel:has(.welcome) .settings-head:not(:has(button)){position:absolute;clip-path:inset(100%)}
+#panel .welcome{margin:12px 0 6px}
+#panel:has(.welcome) .pane{padding:24px}
+#panel p{line-height:1.55;color:var(--muted)}
+#panel small,.setting small{font-size:12px;color:var(--dim);overflow-wrap:anywhere}
+.setting>span{min-width:0}
+.setting .seg{flex:none}
+.cmd,.primary{min-height:36px;border-radius:7px;padding:8px 13px;font-weight:550}
+.cmd:not(.primary){border:1px solid var(--border);font-weight:450}
+.cmd:not(.primary):hover{background:var(--hover)}
+.primary:hover{opacity:.9}
+#panel label{display:grid;gap:6px;color:var(--muted);font-size:13px;min-width:0}
+#panel :is(input,textarea,select){border-radius:8px;border:1px solid transparent;padding:8px 12px;background:var(--field);color:var(--text);font:14px/1.45 var(--fp-font);width:100%;min-width:0;min-height:38px;transition:background .12s}
+#panel :is(input,textarea,select):focus{background:var(--fp-focus-field);outline:none;border-left-color:var(--ring)}
+#panel textarea{min-height:100px;height:32dvh;resize:vertical}
+.commands{display:flex;justify-content:flex-end;gap:8px}
+#issue{color:var(--fp-danger)}
+#issue:empty,#stage:empty{display:none}
+#stage{color:var(--muted);font-size:13px}
+@media(max-width:720px){
+html{--header:68px}
+.iconbtn,.sidebar-footer .iconbtn,.cmd,.primary,.navrow,.tree-row,.search-open,.footbtn,.seg button{min-width:44px;min-height:44px}
+.topbar{padding:0 5px;gap:0}
+.top-actions{gap:0}
+.top-actions .iconbtn{width:44px}
+.top-actions [data-action=search]{display:none}
+.modal-backdrop{padding:8px}
+.modal,.settings-modal{min-height:0;max-height:95dvh;align-self:center;border-radius:13px}
+.setting{flex-wrap:wrap}
+#panel :is(input,textarea,select){font-size:16px;min-height:44px}
+.collection section+section{margin-top:24px}
+}
+@media(max-width:420px){.article-view .top-actions [data-data=refresh],.article-view .top-actions [data-data=new]{display:none}}
+
+#panel input[hidden]{display:none}
+:root[data-fp-product=data]{--header:82px;--field:var(--fp-field)}
+@media(max-width:720px){:root[data-fp-product=data]{--header:68px}}
+#panel .settings-head:has(#panelTitle:only-child){min-height:44px}
+#panel:has(.welcome) .primary:focus-visible{outline-offset:3px}
+#panel #files[hidden]{display:none}
+#panel .pane{overflow-wrap:anywhere}
+#panel input::placeholder,#panel textarea::placeholder{color:var(--dim)}
+
+/* Navigation starts at 12 + 11 px. The library glyph begins at
+   (3.9 - 1.55/2) * 17/24 inside its SVG. */
+.brand{padding-left:25.21px}
+.brand-link{flex:1;max-width:181px}
+.brand-link img{width:100%;height:auto;max-height:45.9px}
+.sidebar-footer [data-action="settings"]{margin-left:auto}
+.sidebar-footer{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+@media(max-width:720px){.sidebar-footer .iconbtn{width:44px;height:44px}}
+
+/* Shared CRM v0.2.9 typography and wordmark sizing. */
+body{font-family:var(--fp-font);font-size:14px;line-height:1.45;color:var(--fp-text);font-variant-numeric:tabular-nums}
+.sidebar .navrow,.sidebar .tree-row{font-size:14px;font-weight:400;color:var(--fp-muted)}
+.sidebar .branch .tree-row{font-size:13px}
+.sidebar :is(.navrow,.tree-row) svg{color:inherit}
+.sidebar :is(.navrow,.tree-row):hover{color:var(--fp-text)}
+.sidebar :is(.navrow,.tree-row).active{color:var(--fp-text);font-weight:530}
+.sidebar .group-label{color:var(--fp-muted);font-size:12px;font-weight:600}
+.sidebar-footer .iconbtn{color:var(--fp-muted)}
+.collection,.topbar{color:var(--fp-text)}
+.crumbs{font-size:14px;color:var(--fp-muted)}
+.crumbs .current{font-weight:500}
+.section-heading h1,.section-heading h2{font-size:17px;font-weight:600;letter-spacing:0;line-height:1.35;color:var(--fp-text)}
+.collection-intro h1,.collection-title{font-size:23px;font-weight:500;letter-spacing:-.036em;color:var(--fp-text)}
+.folder-card .folder-name,.file-info a{font-size:14px;font-weight:500;letter-spacing:0;color:var(--fp-text)}
+.files th{font-size:12px;font-weight:450;color:var(--fp-muted)}
+.files td,.file-category,.file-duration{font-size:14px}
+.file-category,.file-duration,.folder-total,.file-info small,.list-info small{color:var(--fp-muted)}
+.folder-total,.file-info small,.list-info small{font-size:12px}
+.list-info strong{font-size:14px;font-weight:500;color:var(--fp-text)}
+.search-open{font-weight:550;color:var(--fp-text)}
+.sidebar .brand-link{flex:0 1 153px;width:153px;max-width:100%}
+.sidebar .brand-link img{width:100%;height:auto;max-height:none;object-position:left center}
+#panel:has(.welcome) .pane{padding:32px;gap:14px}
+#panel .welcome{display:flex;justify-content:center;align-items:center;margin:0 0 18px}
+#panel .welcome img{width:260px;max-width:100%;height:auto;max-height:none;object-position:center}
+#panel:has(.welcome) .settings-head{border:0}
+#panel:has(.welcome) .settings-head #panelTitle{display:none}
+@media(max-width:720px){.files td,.file-category,.file-duration{font-size:13px}.folder-card .folder-name{font-size:clamp(11px,3.15vw,14px)}#panel:has(.welcome) .pane{padding:24px}}
+
+/* The workspace is not rendered before the library is ready. */
+#app[hidden]{display:none!important}
+
+/* DATA 1.1.15 — CRM-like flat workspace. Keep artwork and layout intact. */
+.collection .folder-card {
+  background: transparent;
+  border-color: transparent;
+  border-radius: 8px;
+}
+.collection .folder-card:hover,
+.collection .folder-card:focus-visible {
+  background: var(--fp-field);
+  border-color: transparent;
+}
+.collection .file-list {
+  background: transparent;
+  border-color: transparent;
+  border-radius: 0;
+}
+.collection .files th {
+  background: transparent;
+  border-bottom-color: var(--fp-border);
+  color: var(--fp-muted);
+}
+.collection .files td {
+  background: transparent;
+  border-bottom-color: var(--fp-subtle);
+}
+.collection .files tbody tr:hover,
+.collection .files tbody tr:focus-within {
+  background: var(--fp-field);
+}
+.collection .files tbody tr:last-child td { border-bottom-color: transparent; }
+.sidebar .nav, .sidebar .sidebar-footer { border-color: transparent; }
+.sidebar .count, .sidebar .folder-count, .collection .section-count {
+  background: transparent;
+  border-color: transparent;
+  color: var(--fp-dim);
+}
+.sidebar .active > .count, .sidebar .active > .folder-count { color: var(--fp-text); }
+.collection .empty { border-color: var(--fp-border); background: transparent; }
+html[data-theme="dark"] .collection .files td { border-bottom-color: #202020; }
+html[data-theme="dark"] .collection .files tbody tr:last-child td { border-bottom-color: transparent; }

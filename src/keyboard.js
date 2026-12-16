@@ -1,4 +1,5 @@
 document.addEventListener("keydown", (e) => {
+  if ($("panel").open) return;
   const searchOpen = $("searchModal").classList.contains("open"),
     settingsOpen = $("settingsModal").classList.contains("open");
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {

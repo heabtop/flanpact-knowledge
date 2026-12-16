@@ -1,5 +1,6 @@
 const mobileViewport = matchMedia("(max-width:720px)");
 function setDrawer(open, restore = false) {
+  FPProductSwitch.close();
   const app = $("app");
   const wasOpen = app.classList.contains("drawer-open");
   app.classList.toggle("drawer-open", open);
@@ -59,7 +60,7 @@ function navigate(type, id = "", opts = {}) {
     ($("content").querySelector("h1")?.textContent === "Папки"
       ? "Все материалы"
       : $("content").querySelector("h1")?.textContent || "База знаний") +
-    " — flanPact";
+    " — FlanPact DATA";
 }
 function fromHash(initial = false) {
   const [type, rawId = ""] = location.hash.slice(1).split("/");
@@ -131,7 +132,7 @@ function search() {
       : `<div class="empty" style="padding:28px">${I("search", 26)}<strong>Ничего не найдено</strong>Попробуй другой запрос.</div>`);
   const n = searchMatches.length;
   $("searchFooter").innerHTML =
-    `<kbd>↑ ↓</kbd> Выбрать <kbd>↵</kbd> Открыть <span class="num">${n} ${plural(n, "результат", "результата", "результатов")}</span>`;
+    `<span class="num">${n} ${plural(n, "результат", "результата", "результатов")}</span>`;
 }
 function goToSection(id) {
   const el = $(id);
@@ -343,5 +344,6 @@ $("content").addEventListener("scroll", updateScroll, { passive: true });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
   if (theme === "system") applyPrefs();
 });
+$("app").hidden = false;
 applyPrefs();
 fromHash(true);

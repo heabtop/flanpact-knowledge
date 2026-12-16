@@ -1,4 +1,3 @@
-const library = JSON.parse($("kb-data").textContent);
 const folders = library.folders;
 const docs = library.docs;
 const folderIndex = new Map(folders.map((f) => [f.id, f]));
@@ -45,9 +44,9 @@ for (const d of docs) {
 }
 function get(key, fallback) {
   try {
-    const current = localStorage.getItem("flanpact-kb:" + key);
+    key = scopeKey(key); const current = localStorage.getItem("flanpact-kb:" + key);
     const previous =
-      current === null ? localStorage.getItem("flanpact-kb-v04:" + key) : null;
+      current === null && !privateMode ? localStorage.getItem("flanpact-kb-v04:" + key) : null;
     return JSON.parse(current ?? previous) ?? fallback;
   } catch {
     return fallback;
@@ -55,7 +54,7 @@ function get(key, fallback) {
 }
 function put(key, value) {
   try {
-    localStorage.setItem("flanpact-kb:" + key, JSON.stringify(value));
+    localStorage.setItem("flanpact-kb:" + scopeKey(key), JSON.stringify(value));
   } catch {}
 }
 const validDocumentIds = (value) =>

@@ -1,0 +1,21 @@
+/* FlanPact ecosystem switcher. Shared component; original SVGs only. */
+.fp-product-trigger{display:inline-flex;align-items:center;justify-content:center;flex:none;border:0;border-radius:7px;background:transparent;color:var(--fp-muted);cursor:pointer;padding:0;width:36px;height:36px;min-height:36px}
+.fp-product-trigger:hover,.fp-product-trigger[aria-expanded=true]{background:var(--fp-selected)}
+.fp-product-trigger:focus-visible{outline:none;box-shadow:none;background:var(--fp-selected)}
+.fp-product-mark{width:30px;height:30px;flex:none;display:inline-flex;align-items:center;justify-content:center}
+.fp-product-mark img{width:100%;height:100%;object-fit:contain;display:block}
+.fp-product-trigger .fp-product-mark{width:21px;height:21px}
+.fp-product-mark .fp-product-dark{display:none}
+:root[data-fp-theme=dark] .fp-product-mark .fp-product-dark{display:block}
+:root[data-fp-theme=dark] .fp-product-mark .fp-product-light{display:none}
+.fp-product-menu{position:fixed;z-index:45;width:min(58px,calc(100vw - 16px));box-sizing:border-box;max-height:calc(100vh - 16px);overflow:auto;background:var(--fp-panel);color:var(--fp-text);border:1px solid var(--fp-border);border-radius:10px;box-shadow:var(--fp-shadow);padding:6px;display:flex;flex-direction:column;gap:3px}
+.fp-product-item{font:inherit;font-size:13px;width:44px;height:44px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:0;padding:0;background:transparent;border:0;border-radius:6px;color:var(--fp-text);text-align:center;text-decoration:none;cursor:pointer}
+.fp-product-item:hover,.fp-product-item:focus-visible{background:var(--fp-selected);outline:none;box-shadow:none}
+.fp-product-item:disabled{opacity:.55;cursor:default}
+/* Scale the original SVGs by the FP monogram (180 units high in each product mark).
+   The launcher FP is 21px wide with viewBox 930.5376 × 902.7075. */
+.fp-product-item .fp-product-logo{width:var(--fp-logo-width);height:var(--fp-logo-height);pointer-events:none}
+.fp-product-logo--crm{--fp-logo-width:32.76px;--fp-logo-height:22.74px}
+.fp-product-logo--plan{--fp-logo-width:36.07px;--fp-logo-height:20.94px}
+.fp-product-logo--data{--fp-logo-width:33.84px;--fp-logo-height:20.38px}
+@media(max-width:720px){.fp-product-trigger{width:44px;height:44px;min-height:44px}}

@@ -44,7 +44,7 @@ function folderArt(c) {
     id = `art-${c.id}`;
   const url = (name) => `url(#${id}-${name})`;
   const panel =
-    "M16 62Q16 49 29 49H74C86 49 90 61 103 61H174Q188 61 188 75V119Q188 134 173 134H31Q16 134 16 119Z";
+    "M30.32 73.88C30.32 67.16 35.36 61.84 42.64 61.84H77.92C87.16 61.84 94.44 57.08 99.48 50.36L108.16 37.76C113.48 30.48 120.76 26 128.88 26H161.36C168.08 26 173.68 31.6 173.68 38.32V119.52C173.68 126.52 168.08 131.84 161.36 131.84H42.64C35.92 131.84 30.32 126.24 30.32 119.52Z";
   return `<svg class="folder-art" viewBox="0 0 204 148" fill="none" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="${id}-back" x2=".95" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#484848"/><stop offset=".55" stop-color="#303030"/><stop offset="1" stop-color="#202020"/></linearGradient>
@@ -54,25 +54,25 @@ function folderArt(c) {
       <pattern id="${id}-grain" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 .5h1m1 2h.6" stroke="#fff" stroke-opacity=".065" stroke-width=".55"/></pattern>
       <filter id="${id}-shadow" x="-14%" y="-25%" width="128%" height="155%"><feGaussianBlur stdDeviation="3"/></filter>
     </defs>
-    <rect x="20" y="41" width="165" height="95" rx="15" fill="#000" opacity=".32" filter="${url("shadow")}"/>
-    <rect x="17" y="31" width="167" height="94" rx="15" fill="${url("back")}" stroke="#454545"/>
+    <path d="${panel}" transform="translate(0 3)" fill="#000" opacity=".32" filter="${url("shadow")}"/>
+    <path d="M31.16 48.12C31.16 41.12 36.48 35.52 43.48 35.52H160.52C167.52 35.52 173.12 41.12 173.12 48.12V119.24C173.12 126.24 167.52 131.84 160.52 131.84H43.48C36.48 131.84 31.16 126.24 31.16 119.24Z" fill="${url("back")}" stroke="#454545"/>
     <g class="sheets">
-      <g transform="translate(30 30) rotate(${b.angle} 30 24)">
+      <g transform="translate(39 21) rotate(${b.angle} 30 24)">
         <rect x="1" y="1" width="77" height="57" rx="5" fill="#222" opacity=".35"/>
         <rect width="77" height="57" rx="5" fill="${url("paper")}"/>
         <g transform="translate(6 6)" stroke="#858585" stroke-width="1.15"><path d="M0 1h16m3 0h5M0 6h38m-38 4h31" opacity=".75"/></g>
       </g>
-      <g transform="translate(99 34) rotate(${b.tilt} 28 24)">
+      <g transform="translate(98 14) rotate(${b.tilt} 28 24)">
         <rect x="1" y="1" width="62" height="55" rx="4" fill="#222" opacity=".4"/>
         <rect width="62" height="55" rx="4" fill="${url("paper")}"/>
         <g stroke="#858585" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" transform="translate(9 1)">${b.ink}</g>
       </g>
     </g>
-    <path d="${panel}" transform="translate(0 1.8)" fill="#191919"/>
+    <path d="${panel}" transform="translate(0 2.8)" fill="#191919"/>
     <path d="${panel}" fill="${url("face")}" stroke="${url("rim")}" stroke-width="1.15"/>
     <path d="${panel}" fill="${url("grain")}"/>
-    <path d="M20 61q0-9 10-10h43c11 0 17 12 30 12h70" stroke="#fff" stroke-opacity=".095"/>
-    <circle cx="39" cy="112" r="11.5" fill="#262626" stroke="#555" stroke-width="1"/>
-    <g transform="translate(32 105) scale(.585)" stroke="#d3d3d3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${paths[c.icon]}</g>
+    <path d="M33.68 73.32C33.96 67.72 37.6 63.8 42.92 63.8H77.92C88 63.8 96.12 58.48 101.16 51.48L109.84 39.16C114.88 32.16 121.6 27.96 128.88 27.96H161.36" stroke="#fff" stroke-opacity=".095"/>
+    <circle cx="53" cy="112" r="11.5" fill="#262626" stroke="#555" stroke-width="1"/>
+    <g transform="translate(46 105) scale(.585)" stroke="#d3d3d3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${paths[c.icon]}</g>
   </svg>`;
 }

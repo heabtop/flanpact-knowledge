@@ -1,9 +1,11 @@
 {
   "name": "flanpact-knowledge-base",
-  "version": "0.5.0",
+  "version": "1.1.15",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "demo": "node scripts/build.mjs --input sample/content.json",

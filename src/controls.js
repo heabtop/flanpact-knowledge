@@ -5,7 +5,7 @@ function applyPrefs() {
         ? "dark"
         : "light"
       : theme;
-  document.documentElement.style.setProperty("--font", font + "px");
+  document.documentElement.dataset.fpTheme=document.documentElement.dataset.theme;document.documentElement.style.setProperty("--font", font + "px");
   $("app").classList.toggle("side-hidden", !sidebarOpen);
   $("app").classList.toggle("hide-right", !tocOpen);
   $("app").classList.toggle("focus", focus);
@@ -20,6 +20,7 @@ function toast(msg) {
   toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2100);
 }
 function openModal(id) {
+  FPProductSwitch.close();
   previousFocus = document.activeElement;
   $(id).classList.add("open");
   $("app").inert = true;
@@ -77,7 +78,7 @@ function updateSelection() {
 }
 function renderSettings() {
   $("settingsPanel").innerHTML =
-    `<div class="settings-head">Настройки отображения${ib("x", "settings-close", "Закрыть")}</div><div class="setting"><span>Тема<small>Оформление интерфейса</small></span><div class="seg">${["dark", "light", "system"].map((t, i) => `<button class="${theme === t ? "active" : ""}" data-theme-value="${t}" aria-pressed="${theme === t}">${["Тёмная", "Светлая", "Авто"][i]}</button>`).join("")}</div></div><div class="setting"><span>Размер текста<small>В режиме чтения</small></span><div class="seg"><button data-action="font-down" aria-label="Уменьшить размер текста" ${font <= 14 ? "disabled" : ""}>−</button><button disabled style="opacity:1;cursor:default">${font} px</button><button data-action="font-up" aria-label="Увеличить размер текста" ${font >= 22 ? "disabled" : ""}>+</button></div></div><div class="setting"><span>Оглавление<small>Правая панель на широком экране</small></span><button class="seg" data-action="toc-setting" aria-pressed="${tocOpen}">${tocOpen ? "Включено" : "Выключено"}</button></div><div style="padding:15px 19px;color:var(--muted);font-size:12px">Настройки сохраняются в этом браузере.</div>`;
+    `<div class="settings-head">Настройки отображения${ib("x", "settings-close", "Закрыть")}</div><div class="setting"><span>Источник<small>${esc(sourceName())}</small></span><button class="seg" data-data="source">Сменить папку</button></div><div class="setting"><span>Тема<small>Оформление интерфейса</small></span><div class="seg">${["dark", "light", "system"].map((t, i) => `<button class="${theme === t ? "active" : ""}" data-theme-value="${t}" aria-pressed="${theme === t}">${["Тёмная", "Светлая", "Авто"][i]}</button>`).join("")}</div></div><div class="setting"><span>Размер текста<small>В режиме чтения</small></span><div class="seg"><button data-action="font-down" aria-label="Уменьшить размер текста" ${font <= 14 ? "disabled" : ""}>−</button><button disabled style="opacity:1;cursor:default">${font} px</button><button data-action="font-up" aria-label="Увеличить размер текста" ${font >= 22 ? "disabled" : ""}>+</button></div></div><div class="setting"><span>Оглавление<small>Правая панель на широком экране</small></span><button class="seg" data-action="toc-setting" aria-pressed="${tocOpen}">${tocOpen ? "Включено" : "Выключено"}</button></div><div style="padding:15px 19px;color:var(--muted);font-size:12px">Настройки сохраняются в этом браузере.</div>`;
 }
 async function copyLink() {
   const text = location.href;

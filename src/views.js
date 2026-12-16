@@ -21,7 +21,7 @@ function listRow(d) {
 }
 function catalogPage() {
   if (!docs.length && !categories.length)
-    return `<div class="collection"><h1 class="collection-title">Все материалы</h1>${empty("folder", "Папка базы пока пуста", "Добавь Markdown-файлы или Google Документы в папку базы знаний.")}</div>`;
+    return `<div class="collection"><h1 class="collection-title">Все материалы</h1>${empty("folder", "Папка базы пока пуста", "Добавь Markdown-файлы в папку базы знаний.")}</div>`;
   return `<div class="collection">${categories.length ? `<section>${heading("Папки", categories.length, 1)}<div class="folder-grid">${categories.map(folderCard).join("")}</div></section>` : ""}
     <section>${heading("Материалы", docs.length, categories.length ? 2 : 1)}${docs.length ? fileTable(docs, "Все материалы") : empty("file", "Пока нет статей", "Статьи появятся после добавления документов и обновления сайта.")}</section></div>`;
 }
@@ -30,7 +30,7 @@ function categoryPage(folder) {
     items = directDocs(folder.id);
   return `<div class="collection"><header class="collection-intro">${folderArt(folder)}<div><h1>${esc(folder.name)}</h1><p>${tally(countByFolder.get(folder.id))}</p></div></header>
     ${children.length ? `<section>${heading("Папки", children.length)}<div class="folder-grid">${children.map(folderCard).join("")}</div></section>` : ""}
-    <section>${heading("Материалы", items.length)}${items.length ? fileTable(items, folder.name) : children.length ? "" : empty("file", "В этой папке пока нет статей", "Добавь Markdown-файлы или Google Документы в эту папку.")}</section></div>`;
+    <section>${heading("Материалы", items.length)}${items.length ? fileTable(items, folder.name) : children.length ? "" : empty("file", "В этой папке пока нет статей", "Добавь Markdown-файлы в эту папку.")}</section></div>`;
 }
 function personalPage() {
   const fav = route.type === "favorites",
@@ -50,15 +50,16 @@ function treeFolder(folder) {
     ${open ? `<ul class="branch">${childrenOf(folder.id).map(treeFolder).join("")}${directDocs(folder.id).map(treeDocument).join("")}</ul>` : ""}</li>`;
 }
 function renderSide() {
+  FPProductSwitch.close();
   const old = $("treeScroll")?.scrollTop || 0;
   const nav = (type, ico, label, count) =>
     `<a href="#${type}" class="navrow ${route.type === type ? "active" : ""}" data-nav="${type}" ${route.type === type ? 'aria-current="page"' : ""}>${I(ico, 17)}<span>${label}</span>${count === undefined ? "" : `<span class="count">${count}</span>`}</a>`;
   $("sidebar").innerHTML =
-    `<div class="brand"><a class="brand-link" data-nav="catalog" href="#catalog"><img src="${brandLogo}" alt="" width="31" height="31"><span class="brand-name">flanPact</span></a>${ib("panel", "sidebar", "Свернуть каталог")}</div>
-    <button class="search-open" data-action="search">${I("search", 17)} Поиск <kbd>${shortcut}</kbd></button>
+    `<div class="brand"><a class="brand-link" data-nav="catalog" href="#catalog">${wordmark("DATA")}</a>${ib("panel", "sidebar", "Свернуть каталог")}</div>
+    <button class="search-open" data-action="search" aria-label="Поиск по базе знаний">${I("search", 20)}<span class="search-label">Поиск</span><kbd>${shortcut}</kbd></button>
     <nav class="nav" aria-label="Основная навигация">${nav("catalog", "library", "Все материалы", docs.length)}${nav("favorites", "bookmark", "Избранное", favorites.size)}${nav("recent", "clock", "Недавние")}</nav>
     <div class="tree-scroll" id="treeScroll"><div class="group-label">Каталог ${ib("fold", "fold", expanded.size ? "Свернуть все папки" : "Раскрыть все папки")}</div><nav aria-label="Дерево материалов"><ul class="tree">${categories.map(treeFolder).join("")}${directDocs(rootFolder.id).map(treeDocument).join("")}</ul></nav></div>
-    <footer class="sidebar-footer"><a class="footbtn" href="https://flanpact.ru/" target="_blank" rel="noopener">${I("left", 16)} На сайт flanPact ${I("external", 12)}</a></footer>`;
+    <footer class="sidebar-footer">${FPProductSwitch.trigger("data","assets/")}<button class="iconbtn" data-data="source" aria-label="Источник" title="Источник">${I("folder",21)}</button>${ib("settings","settings","Настройки")}</footer>`;
   $("treeScroll").scrollTop = old;
 }
 function renderTop() {
@@ -86,7 +87,7 @@ function renderTop() {
   $("topbar").innerHTML =
     `${ib("panel", "sidebar", "Показать или скрыть каталог", "sidebar-toggle")}
     <nav class="crumbs" aria-label="Путь к материалу"><span class="crumb-library-icon">${I("library", 16)}</span>${parent}${sep}${chain.map((f) => crumb(f.id, f.name) + sep).join("")}<span class="current" aria-current="page" title="${esc(current)}">${esc(current)}</span></nav>
-    <div class="top-actions">${ib("search", "search", "Поиск · " + shortcut)}${d ? ib("bookmark", "favorite", favorites.has(d.id) ? "Удалить из избранного" : "В избранное", favorites.has(d.id) ? "active" : "") + ib("link", "copy", "Копировать ссылку") + ib(focus ? "collapse" : "expand", "focus", focus ? "Выйти из режима чтения" : "Режим чтения", focus ? "active" : "") + (sections.length ? ib("toc", "toc", "Показать или скрыть оглавление", "desktop-toc " + (tocOpen && !focus ? "active" : "")) : "") : ""}<span class="divider"></span>${ib("settings", "settings", "Настройки отображения")}</div>`;
+    <div class="top-actions">${toolsBar()}${ib("search", "search", "Поиск · " + shortcut)}${d ? ib("bookmark", "favorite", favorites.has(d.id) ? "Удалить из избранного" : "В избранное", favorites.has(d.id) ? "active" : "") + ib("link", "copy", "Копировать ссылку") + ib(focus ? "collapse" : "expand", "focus", focus ? "Выйти из режима чтения" : "Режим чтения", focus ? "active" : "") + (sections.length ? ib("toc", "toc", "Показать или скрыть оглавление", "desktop-toc " + (tocOpen && !focus ? "active" : "")) : "") : ""}<span class="divider"></span>${ib("settings", "settings", "Настройки отображения")}</div>`;
   for (const [action, value] of [
     ["favorite", d && favorites.has(d.id)],
     ["focus", focus],
